@@ -45,7 +45,8 @@ TRACKER_BASE = f"https://docs.google.com/spreadsheets/d/{TRACKER_ID}/gviz/tq?tqx
 # Meta's AI label ("AI info"): never turned on, for any ad or post (Peter, Oct 28), so the page doesn't track it.
 # Oct 28 (Peter): cut the ads that weren't good enough, then close the gaps so codes run in order. The copy docs keep the
 # original IDs; the page, the files and the tracker use the new ones.
-CUT = {"M3": "price card only", "M5": "too abstract, no clear value", "MA1": "too abstract", "MB6": "looks too AI"}
+CUT = {"M3": "price card only", "M5": "too abstract, no clear value", "MA1": "too abstract", "MB6": "looks too AI",
+       "L4": "its InBody figure isn't good enough (Nov 15)"}
 RENAME = {"M4": "M3", "M6": "M4", "MA2": "MA1"}
 CATALOG = []   # one entry per tracker row, filled while the page is built
 # paid ads that also work as organic posts (real people or drawn graphics, nothing that would need an AI label)
@@ -126,7 +127,6 @@ PLAN = {
     "L6":  ("next", None, "OHIP still covers labs · photo + capsule"),
     "LB4": ("next", None, "Written 12-month plan · photo"),
     "L3":  ("twin", "LB2", "Seen by Tuesday · calendar"),
-    "L4":  ("twin", "LB3", "Every 90 days · figure + timeline"),
     "L5":  ("twin", "LV2", "An hour every year · illustration"),
     "LV3": ("twin", "LV2", "An hour with an NP who listens · NP video"),
     "LB5": ("twin", "L1", "NP for $1,495 a year · photo"),
@@ -425,6 +425,7 @@ def dl(href, label, size, primary=False):
 UPDATED = "Nov 8, 2026"
 LATEST = "2026-11-08"
 DN2 = "2026-11-02"
+DN15 = "2026-11-15"
 D12, D13, D14, D15, D19, D20, D21, D22, D26, D28, D29 = ("2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-19",
                                                          "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-26", "2026-10-28",
                                                          "2026-10-29")
@@ -472,6 +473,8 @@ CHANGED.update({k: (DN2, "says now booking, in-person consult") for k in ("IRG1"
 REMOVED = {"IR3": D20}
 SHORT = {"9x16": "9:16", "1x1": "1:1", "1-91x1": "1.91:1", "16x9": "16:9"}
 NEWS = [  # (date, what happened, ids that link to cards, ids removed)
+    (DN15, "Cut L4 (\u201cSee what\u2019s working, every 90 days\u201d): Peter isn\u2019t happy with its InBody figure, so the image is deleted from every draft. "
+          "It was never uploaded, so there\u2019s nothing to switch off in Ads Manager. Don\u2019t upload it from an older download.", [], ["L4"]),
     (DN2, "IV iron is booking now: the page says Now booking and its buttons open booking, so nothing says \u201ccoming\u201d or \u201copening November\u201d any more. IRV1 opens on \u201cIV iron is booking now in Barrie.\u201d The spoken November lines are cut from IRT1 and IRT3. IRV2's voiceover now opens on \u201cRight here in Barrie\u201d, and IRV3's ends on \u201cat six to eight weeks\u201d. All the IV iron copy and the Google ads say now booking, and the first step is an in-person consult, as on the booking page.",
      ["IRV1", "IRT1", "IRT3", "IRV2", "IRV3", "IRT2", "IRT4", "IRM2", "IR1", "IR2", "IR4", "IR5", "IR6", "IRG1", "IRG2", "IRG3", "IRG4"], []),
     (D29, "Menopause: the 2:33 video sales letter (MVSL) is now an ad, in 9:16 and 16:9. Chantelle opens with what patients tell her, Chantelle and Cheryl walk through the physiology and the three-month program with the price on screen, and Chantelle closes on the free 15-minute call. It goes in a new Menopause ad set with Chantelle's two live videos, MV2-T and MV3-T, so her videos get their own budget instead of losing it to MB5.",

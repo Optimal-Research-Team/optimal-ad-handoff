@@ -353,18 +353,6 @@
   "organic_ok": false
  },
  {
-  "code": "L4",
-  "line": "See what's working, every 90 days",
-  "svc": "longevity",
-  "fmt": "Image ad",
-  "anchor": "L4",
-  "thumb": "static-ads/r1/thumbs/L4.jpg",
-  "plan": "Twin of LB3",
-  "added": "2026-10-12",
-  "kind": "ad",
-  "organic_ok": false
- },
- {
   "code": "L5",
   "line": "An hour with your NP. Every year.",
   "svc": "longevity",
