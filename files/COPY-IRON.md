@@ -1,5 +1,7 @@
 # IV iron ads: three ideas (Oct 14, 2026) · Book now since Oct 29 · Now booking since Nov 2
 
+> **Dec 6, 2026: no italics.** Every frame is now set upright, in every campaign (Peter, on the men's set: "aren't we overusing italicization here btw"; on the rest: "Yes, drop them"). A phrase marked `*…*` below keeps the accent colour and nothing else. Line breaks were measured before and after: none changed.
+
 **Nov 2 (Peter): IV iron is booking now.** Nothing says "coming" or "opening November" any more, and the first step is an in-person consult, as on the booking page. **Oct 29 (Peter): the call to action is "Book now", not the founding waitlist.** The Meta button is **Book now**, the destination is the IV iron page, and the IRV1 end card says "Book your IV iron visit." Every waitlist, founding-price and sign-up line is gone. These ads launched as a pre-launch waitlist test on Oct 14; the history below is kept for the art. There are three ideas, each a different format so Meta treats them as separate creatives.
 
 | Ad | Idea | Format | On the image |

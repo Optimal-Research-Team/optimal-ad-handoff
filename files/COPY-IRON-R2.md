@@ -1,5 +1,7 @@
 # IV iron round 2: seven test ads (Oct 19, 2026) · Book now since Oct 29
 
+> **Dec 6, 2026: no italics.** Every frame is now set upright, in every campaign (Peter, on the men's set: "aren't we overusing italicization here btw"; on the rest: "Yes, drop them"). A phrase marked `*…*` below keeps the accent colour and nothing else. Line breaks were measured before and after: none changed.
+
 **Oct 29 (Peter): the call to action is "Book now", not the founding waitlist.** Every end card now reads "Book your IV iron visit." with a **Book now** button, the spoken "join the (founding) waitlist" lines are cut from IRV2, IRV3 and the talking heads, and IRM2, which used to sell the free waitlist, is now a what-you-get stack. Like round 1 (`COPY-IRON.md`), every ad has **one action: book**. These ads add the three Hormozi levers round 1 didn't pull:
 
 - **Time:** as little as one visit.

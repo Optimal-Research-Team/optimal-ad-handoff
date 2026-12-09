@@ -488,6 +488,11 @@ CHANGED["IRV2"] = (DN2, "\u201cIV iron is coming\u201d is cut; opens on \u201cRi
 CHANGED["IRV3"] = (DN2, "\u201cIV iron is coming to Barrie\u201d is cut")
 CHANGED.update({k: (DN2, "copy says now booking") for k in ("IRT2", "IRT4", "IRM2", "IR1", "IR2", "IR4", "IR5", "IR6")})
 CHANGED.update({k: (DN2, "says now booking, in-person consult") for k in ("IRG1", "IRG2", "IRG3", "IRG4")})
+# Dec 8 (Peter: "Yes, publish them"): the Dec 6 re-render of every image ad with an italic phrase, now upright. Same words,
+# same pictures. Checked that day pixel by pixel against the published files: 130 images, each changed only on its text lines.
+NO_ITALICS = ("CA1 CA2 CA3 CA4 CA5 CC CD1 CD2 CE1 CE2 CP1 CP2 IR1 IR2 IR4 IR5 IR6 L1 L2 L3 L5 L6 LA1 LA2 LB1 LB2 LB3 LB4 LB5 LB6 LC "
+              "M2 M3 M4 MA1 MB1 MB2 MB3 MB4 MB5 MC").split()
+CHANGED.update({k: (DD8, "italics removed") for k in NO_ITALICS})
 REMOVED = {"IR3": D20}
 SHORT = {"9x16": "9:16", "1x1": "1:1", "1-91x1": "1.91:1", "16x9": "16:9"}
 NEWS = [  # (date, what happened, ids that link to cards, ids removed)
@@ -497,6 +502,10 @@ NEWS = [  # (date, what happened, ids that link to cards, ids removed)
           "MH21 and MH22 have their own website URL, on their cards. Google: one search campaign in four ad groups (MHG1\u2013MHG4); MHG4 starts paused. "
           "The launch sheet and the Google build sheet are linked at the top of the section.",
      ["MHV1", "MH24", "MH22", "MH21", "MH23", "MH26", "MH25", "MHG1", "MHG2", "MHG3", "MHG4"], []),
+    (DD8, "No more italics: every image ad and carousel card that had an italic phrase was made again with the phrase upright. "
+          "Same words, same pictures, same colours. It covers 41 ads across Menopause, Longevity, Cycle & Hormone Care and IV iron; "
+          "each one\u2019s card is marked Updated today and the zips are rebuilt. Nothing was changed in Ads Manager, so the running ads "
+          "still show the italic versions; whether to swap them is Peter\u2019s call. Use these files for any new upload.", [], []),
     (DN15, "Cut L4 (\u201cSee what\u2019s working, every 90 days\u201d): Peter isn\u2019t happy with its InBody figure, so the image is deleted from every draft. "
           "It was never uploaded, so there\u2019s nothing to switch off in Ads Manager. Don\u2019t upload it from an older download.", [], ["L4"]),
     (DN2, "IV iron is booking now: the page says Now booking and its buttons open booking, so nothing says \u201ccoming\u201d or \u201copening November\u201d any more. IRV1 opens on \u201cIV iron is booking now in Barrie.\u201d The spoken November lines are cut from IRT1 and IRT3. IRV2's voiceover now opens on \u201cRight here in Barrie\u201d, and IRV3's ends on \u201cat six to eight weeks\u201d. All the IV iron copy and the Google ads say now booking, and the first step is an in-person consult, as on the booking page.",

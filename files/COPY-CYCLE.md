@@ -1,5 +1,7 @@
 # Cycle & Hormone Care: Meta statics, round 4 (Oct 28, 2026)
 
+> **Dec 6, 2026: no italics.** Every frame is now set upright, in every campaign (Peter, on the men's set: "aren't we overusing italicization here btw"; on the rest: "Yes, drop them"). A phrase marked `*…*` below keeps the accent colour and nothing else. Line breaks were measured before and after: none changed.
+
 **Oct 28 edits (Peter):** CA5 now says "menstrual cycle" for context; the carousel's card 1 names the symptoms (Hormozi: problem → answers); "pain with intimacy" replaces "pain with sex" in CE2 and CC5; never turn on Meta's AI label; the landing page is live, so nothing is on hold.
 
 Peter's brief: "re-do static ads. Set 1: GENERAL ads that catch ALL potential symptoms of the various conditions this program addresses. Set 2: disease-state specific ads, e.g. PMOS (formerly PCOS), PMDD, endometriosis (do you think you have this?)".
