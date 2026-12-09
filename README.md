@@ -24,5 +24,9 @@ python3 build.py --publish    # upload the full-quality files to the release, th
 
 To start a new round, change `TAG` and `ROUND` at the top of `build.py`, then add the new ads to `VIDEOS` (statics come from the copy docs).
 
+**Men's Health (Dec 8, 2026)** is built from `../meta-ad-studio/static/LAUNCH-MENS.json` (written by `gen/review_mens3.py` there, beside `LAUNCH-MENS.md`) and `GOOGLE-ADS-MENS.md`. Its cards read "Hold: page not live" while `MENS_HOLD = True` in `build.py`; set it to `False` once `/services/mens-health` is live.
+
+A full rebuild copies every service's renders again. On Dec 8 only the men's files were published: the other services' statics were re-rendered on Dec 6 (italics removed) and those copies are not on the site yet.
+
 - **Hosting:** GitHub Pages serves `main` at the repo root. Large files live in the release, never in git (GitHub rejects files over 100 MB).
 - **Search engines:** the page is public but marked `noindex`. Everything on it is ad creative that is meant to run publicly.

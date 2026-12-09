@@ -34,6 +34,8 @@ SERVICES = {
                       utm="utm_source={{site_source_name}}&utm_medium=paid&utm_campaign={{campaign.id}}&utm_term={{adset.id}}&utm_content={{ad.id}}"),
     "cycle": dict(name="Cycle & Hormone Care", dest="https://www.beoptimal.ca/services/cycle-and-hormone-care",
                   utm="utm_source={{site_source_name}}&utm_medium=paid&utm_campaign={{campaign.id}}&utm_term={{adset.id}}&utm_content={{ad.id}}"),
+    "mens": dict(name="Men's Health", dest="https://www.beoptimal.ca/services/mens-health/start",
+                 utm="utm_source={{site_source_name}}&utm_medium=paid&utm_campaign={{campaign.id}}&utm_term={{adset.id}}&utm_content={{ad.id}}"),
 }
 # The shared tracker (Oct 28, Peter: "this has to integrate with a tracker for what content we have posted and where").
 # A Google Sheet, one row per Meta ad name / post, edited by whoever uploads or posts (Jeremy, Peter, Claude's IG/FB sync).
@@ -87,6 +89,12 @@ CYCLE_PLAN = {**{k: "Set 1 · general" for k in ("CV1", "CV2", "CV3", "CA1", "CA
               "CE1": "Set 2 · endometriosis", "CE2": "Set 2 · endometriosis",
               "CG1": "Google · general", "CG2": "Google · general", "CG3": "Google · PMOS", "CG4": "Google · PMDD",
               "CG5": "Google · endometriosis"}
+# Men's Health (Dec 8, 2026, Peter: "push everything to ... ad handoff page"): the testosterone check. One ad set (the clinic
+# video + five statics), MH25 held for retargeting, Google search MHG1-MHG4. /services/mens-health is not live yet, so every
+# card's plan line starts with "Hold", which files it under "On hold" in the Overview. When the page goes live, empty MENS_HOLD.
+MENS_ROLE = {}   # code -> where it sits ("Ad set 1 · #2"), filled from meta-ad-studio/static/LAUNCH-MENS.json in build()
+MENS_GOOGLE = {"MHG1": "Google · on at launch", "MHG2": "Google · on at launch", "MHG3": "Google · on at launch", "MHG4": "Google · starts paused"}
+MENS_HOLD = True
 SOCIALS = [  # organic-only reels: kept OFF the ads site (Peter, Oct 15), so the list stays empty; the format is kept for later
 ] and [
     ("RB1", "rubeana-bio", "RubeanaBio_Reel_9x16", "RubeanaBio_cover_9x16", "Meet Rubeana, our Clinical Director."),
@@ -294,14 +302,22 @@ def cycle_carousel():
                 cards=re.findall(r"^\| (CC\d) \| (.*?) \| (.*?) \|$", doc, re.M))
 
 
+DESC_PIN, GFINAL = set(), {}   # ad groups whose first description is pinned; ad groups with a final URL of their own
+
+
 def google_groups(name="GOOGLE-ADS-CYCLE.md"):
     """Ad groups of a Google build sheet: [(id, title, keywords, headlines, descriptions)]"""
     doc = open(os.path.join(STUDIO, "static", name)).read()
     out = []
     for g in re.split(r"\n## ", doc):
-        m = re.match(r"((?:CG|IRG)\d) · ([^\n]+)", g)
+        m = re.match(r"((?:CG|IRG|MHG)\d) · ([^\n]+)", g)
         if not m:
             continue
+        if re.search(r"\*\*Descriptions \(4\):\*\*\n1\. [^\n]*\*\(pin", g):
+            DESC_PIN.add(m[1])
+        fu = re.search(r"\*\*Final URL:\*\* `(.*?)`", g)
+        if fu:
+            GFINAL[m[1]] = fu[1]
         kw = re.findall(r"^- `(.*?)`", g.split("**Headlines")[0], re.M)
         clean = lambda l: re.sub(r"\s*\*\(.*?\)\*", "", re.sub(r"^\d+\.\s*", "", l)).strip()
         hs = [clean(l) for l in re.search(r"\*\*Headlines \(15\):\*\*\n(.*?)\n\n", g, re.S)[1].splitlines()]
@@ -422,8 +438,9 @@ def dl(href, label, size, primary=False):
 
 
 # ------------------------------------------------------------------ Oct 20 2026 rebuild: by service, dated, IR3 gone
-UPDATED = "Nov 8, 2026"
-LATEST = "2026-11-08"
+UPDATED = "Dec 8, 2026"
+LATEST = "2026-12-08"
+DD8 = "2026-12-08"
 DN2 = "2026-11-02"
 DN15 = "2026-11-15"
 D12, D13, D14, D15, D19, D20, D21, D22, D26, D28, D29 = ("2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-19",
@@ -456,6 +473,7 @@ CHANGED.update({new: (D28, f"renamed from {old}") for old, new in RENAME.items()
 CHANGED.update({g: (D28, "rewritten as five ad groups") for g in ("CG1", "CG2", "CG3", "CG4")})
 ADDED.update({g: D28 for g in ("IRG1", "IRG2", "IRG3", "IRG4")})
 ADDED["CG5"] = D28
+ADDED.update({k: DD8 for k in "MHV1 MH21 MH22 MH23 MH24 MH25 MH26 MHG1 MHG2 MHG3 MHG4".split()})
 # Oct 29 (Peter): IV iron's call to action is "Book now", not the founding waitlist
 CHANGED.update({k: (D29, "Book now end card; the waitlist line is cut") for k in ("IRT1", "IRT2", "IRT3", "IRT4", "IRV2", "IRV3")})
 CHANGED.update({k: (D29, "Book now end card") for k in ("IRV1", "IRM1")})
@@ -473,6 +491,12 @@ CHANGED.update({k: (DN2, "says now booking, in-person consult") for k in ("IRG1"
 REMOVED = {"IR3": D20}
 SHORT = {"9x16": "9:16", "1x1": "1:1", "1-91x1": "1.91:1", "16x9": "16:9"}
 NEWS = [  # (date, what happened, ids that link to cards, ids removed)
+    (DD8, "New service: Men\u2019s Health, the testosterone check. Everything is on hold until the men\u2019s page is live, so stage it paused. "
+          "Meta: one ad set with the clinic walk-in video (MHV1) and five image ads, in this order: MH24, MH22, MH21, MH23, MH26. "
+          "MH25 (the price) waits for a retargeting ad set. The image ads share one photo shoot and one layout, and each has its own headline and text. "
+          "MH21 and MH22 have their own website URL, on their cards. Google: one search campaign in four ad groups (MHG1\u2013MHG4); MHG4 starts paused. "
+          "The launch sheet and the Google build sheet are linked at the top of the section.",
+     ["MHV1", "MH24", "MH22", "MH21", "MH23", "MH26", "MH25", "MHG1", "MHG2", "MHG3", "MHG4"], []),
     (DN15, "Cut L4 (\u201cSee what\u2019s working, every 90 days\u201d): Peter isn\u2019t happy with its InBody figure, so the image is deleted from every draft. "
           "It was never uploaded, so there\u2019s nothing to switch off in Ads Manager. Don\u2019t upload it from an older download.", [], ["L4"]),
     (DN2, "IV iron is booking now: the page says Now booking and its buttons open booking, so nothing says \u201ccoming\u201d or \u201copening November\u201d any more. IRV1 opens on \u201cIV iron is booking now in Barrie.\u201d The spoken November lines are cut from IRT1 and IRT3. IRV2's voiceover now opens on \u201cRight here in Barrie\u201d, and IRV3's ends on \u201cat six to eight weeks\u201d. All the IV iron copy and the Google ads say now booking, and the first step is an in-person consult, as on the booking page.",
@@ -547,7 +571,7 @@ POSTS = [
 
 
 def fmt(d):
-    m = {"10": "Oct", "11": "Nov", "09": "Sep"}[d[5:7]]
+    m = {"10": "Oct", "11": "Nov", "09": "Sep", "12": "Dec"}[d[5:7]]
     return f"{m} {int(d[8:])}"
 
 
@@ -574,6 +598,8 @@ def plan_label(ad):
     """the plan column, as plain text"""
     if ad in WAITING:
         return "Hold: page not live"
+    if ad in MENS_ROLE or ad in MENS_GOOGLE:
+        return "Hold: page not live" if MENS_HOLD else MENS_ROLE.get(ad) or MENS_GOOGLE[ad]
     if ad in IRON:
         return IRON[ad][1].split(" · cleared")[0]
     if ad in CYCLE_PLAN:
@@ -600,6 +626,7 @@ CHECKLIST = '''
   <label class="check"><input type="checkbox" data-k="g-l"><span><b>Longevity:</b> rebuild LV1-T with the real LV1 video (it has been running MV1's) and add LV2-T. Put the two videos in their own ad set with a small daily minimum for 7 days, so they get a fair read next to L1, L2 and LB1.</span></label>
   <label class="check"><input type="checkbox" data-k="g-cv"><span><b>Cycle &amp; Hormone Care:</b> the landing page is live. Meta, two ad sets for women 18–45, budget split evenly: <b>Set 1 · general</b> CV1-A, CV2-A, CV3-A and the CC carousel; <b>Set 2 · by condition</b> CP1, CP2 (PMOS), CD1, CD2 (PMDD), CE1, CE2 (endometriosis). <small>Oct 29 (Peter): push the condition statics too.</small> Google: build from <a href="files/GOOGLE-ADS-CYCLE.md" target="_blank" rel="noopener">GOOGLE-ADS-CYCLE.md</a> (five ad groups).</span></label>
   <label class="check"><input type="checkbox" data-k="g-ir"><span><b>IV iron (booking now):</b> the page is ready, so go ahead. Meta: IRV1, IRT1, IRT2 and IR1 with the <b>Book now</b> button, and Google from <a href="files/GOOGLE-ADS-IRON.md" target="_blank" rel="noopener">GOOGLE-ADS-IRON.md</a> (four ad groups, booking conversion first). Download the videos fresh: IRV1, IRT1, IRT3, IRV2 and IRV3 were re-rendered Nov 2 to say booking now, and the copy changed too.</span></label>
+  <label class="check"><input type="checkbox" data-k="g-mh"><span><b>Men's Health (on hold):</b> the men's page is not live yet, so stage everything paused and switch nothing on. Meta: one new ad set with MHV1, MH24, MH22, MH21, MH23 and MH26; MH25 waits for a retargeting ad set. MH21 and MH22 have their own website URL. Google: build from <a href="files/GOOGLE-ADS-MENS.md" target="_blank" rel="noopener">GOOGLE-ADS-MENS.md</a> (four ad groups; MHG4 starts paused). Every field is in <a href="files/LAUNCH-MENS.md" target="_blank" rel="noopener">LAUNCH-MENS.md</a>. <small>Dec 8 (Peter).</small></span></label>
   <label class="check"><input type="checkbox" data-k="g-ai"><span><b>Leave Meta's AI label off</b> for every ad and post (Peter, Oct 28).</span></label>
   <label class="check"><input type="checkbox" data-k="g-rot"><span><b>Every week:</b> turn off an ad that has spent about 1.5\u00d7 the cost per booking with no booking, and add the next one or two from the queue.</span></label>
   <label class="check"><input type="checkbox" data-k="g-track"><span><b>Mark it in the tracker</b> when an ad goes into Ads Manager, goes live or is paused: one row per ad name in the tracker sheet (top of the Overview). The daily check fills in what it can see.</span></label>
@@ -612,12 +639,12 @@ def build():
         shutil.rmtree(os.path.join(HERE, d), ignore_errors=True)
     vc = video_copy()
     r1, r2, car, r3 = static_copy()
-    zips = {"videos": [], "r1": [], "r2": [], "r3": [], "r4": [], "r5": [], "r9": []}
+    zips = {"videos": [], "r1": [], "r2": [], "r3": [], "r4": [], "r5": [], "r9": [], "mens": []}
     ir = iron_copy()
     ir2 = iron2_copy()
     social = open(os.path.join(STUDIO, "SOCIAL-VIDEOS.md")).read()
     iron2_doc = open(os.path.join(STUDIO, "static/COPY-IRON-R2.md")).read()
-    n = dict(menopause=0, longevity=0, cycle=0, iron=0, ig=0)
+    n = dict(menopause=0, longevity=0, cycle=0, iron=0, ig=0, mens=0)
 
     def thumbs_more(more):
         return f'<details class="more"><summary>Thumbnails + captions</summary><div class="dls">{"".join(more)}</div></details>' if more else ""
@@ -812,7 +839,7 @@ def build():
         return f'''
       <article class="card gad{" isnew" if isnew else ""}" id="{gid}">
         <div class="gadtop"><div>{khead(gid, "Google search ad", plan_label(gid))}<h4>{esc(title)}</h4>{whenline}{track(gid)}</div>
-          <p class="note">One responsive search ad, named <code>{gid}-RSA</code>. {f"Pin “{esc(pin)}” to headline position 1. " if pin else ""}Display path <code>beoptimal.ca/{esc(path)}</code>. {len(hs)} headlines, {len(ds)} descriptions, {len(kws)} keywords.</p></div>
+          <p class="note">One responsive search ad, named <code>{gid}-RSA</code>. {f"Pin “{esc(pin)}” to headline position 1. " if pin else ""}{f"Pin “{esc(ds[0])}” to description position 1. " if gid in DESC_PIN else ""}{f"Final URL <code>{esc(GFINAL[gid])}</code>. " if gid in GFINAL else ""}Display path <code>beoptimal.ca/{esc(path)}</code>. {len(hs)} headlines, {len(ds)} descriptions, {len(kws)} keywords.</p></div>
         <div class="gprev">
           <figure class="gdesk"><figcaption>Google on a computer</figcaption>{serp(hs, ds, path, assets)}</figure>
           <figure class="gmob"><figcaption>Google on a phone</figcaption><div class="phone">{serp(hs, ds, path, assets, mobile=True)}</div></figure>
@@ -831,6 +858,45 @@ def build():
         cycle_google["gen" if g[0] in ("CG1", "CG2") else "cond"].append(gcard(*g, gassets, "cycle"))
     iron_assets = google_assets("GOOGLE-ADS-IRON.md")
     iron_google = [gcard(*g, iron_assets, "iron") for g in google_groups("GOOGLE-ADS-IRON.md")]
+
+    # ---------------- Men's Health (Dec 8, 2026): the clinic video, six statics (one held) and Google search MHG1-MHG4.
+    #                  Every field comes from meta-ad-studio/static/LAUNCH-MENS.json, which gen/review_mens3.py writes
+    #                  beside the launch sheet, so the page and the sheet cannot disagree.
+    mh = json.load(open(os.path.join(STUDIO, "static", "LAUNCH-MENS.json")))
+    MENS_ROLE.update({ad: f"Ad set 1 · #{i}" for i, ad in enumerate(mh["set1"], 1)})
+    MENS_ROLE.update({ad: "Held for retargeting" for ad in mh["held"]})
+    mdir, mvid = os.path.join(sdir, "mens", "mens"), os.path.join(STUDIO, "out", "mens-walk-in")
+    mens_videos, mens_statics = [], []
+    for ad in mh["set1"] + mh["held"]:
+        c = mh["ads"][ad]
+        if ad == "MHV1":
+            files, more, d = video_files(mvid, lambda r: f"MHV1_{r}", lambda r: f"MHV1_{r}.mp4", "mens", lambda r: f"static-ads/mens/MHV1_thumbnail_{r}.jpg")
+            prev = web_preview(os.path.join(mvid, "MHV1_9x16.mp4"), "previews/mens/MHV1_9x16.mp4")
+            isnew, newpill, whenline = when(ad)
+            n["mens"] += 1
+            cat(ad, c["line"], "mens", "Video ad", ad, prev[:-4] + ".jpg")
+            mens_videos.append(f'''
+    <article class="card ad{" isnew" if isnew else ""}" id="{ad}">
+      <div class="cuts"><div class="cut"><video src="{prev}" poster="{prev[:-4]}.jpg" controls playsinline preload="none"></video>
+        <div class="cutname">{ad} · {d}</div><div class="dls">{"".join(files)}</div>{thumbs_more(more)}</div></div>
+      <div class="adtext">{khead(ad, "Video ad", MENS_ROLE[ad], plan_label(ad) if MENS_HOLD else "")}<h3>{esc(c["line"])}</h3>{whenline}
+        {track(ad)}
+        <p class="note">The clinic itself, filmed: the sign, the door, reception and the lounge. Silent, 13 seconds. Ad name <code>{ad}</code>, call to action Book now. Upload its three files as one ad, each with its thumbnail. Before it runs, check with Peter that the footage is cleared for paid use.</p>
+        <details class="copybox"><summary>Copy to paste</summary><div class="twocol">{copy_field("Headline", c["headline"])}{copy_field("Description", c["description"])}</div>{copy_field("Primary text", c["short"], 5)}{copy_field("Website URL", c["dest"])}</details>
+      </div>
+    </article>''')
+        else:
+            mens_statics.append(static_tile(ad, c["line"], c["short"], c["headline"], c["description"], simgs(mdir, ad), "mens",
+                                            extra=copy_field("Primary text (long)", c["long"], 9) + copy_field("Website URL", c["dest"]),
+                                            svc="mens", fmt=f"Image ad · {MENS_ROLE[ad]}"))
+    mens_assets = google_assets("GOOGLE-ADS-MENS.md")
+    mens_google = [gcard(*g, mens_assets, "mens") for g in google_groups("GOOGLE-ADS-MENS.md")]
+    for name in ("LAUNCH-MENS.md", "GOOGLE-ADS-MENS.md"):
+        put(os.path.join(STUDIO, "static", name), f"files/{name}")
+    mens_setup = (kv("Campaign", "New campaign: Sales → website conversions, as IV iron's")
+                  + kv("Website URL", mh["dest"], True) + kv("URL parameters", mh["utm"], True) + kv("Call to action", "Book now")
+                  + kv("Ad sets", "One: " + ", ".join(mh["set1"]))
+                  + kv("Audience", "Men 35–64, about 40 km around Barrie, broad"))
     th8 = open(os.path.join(STUDIO, "..", "optimal-content-library", "SHOTLIST.md")).read()
     th8 = th8[th8.index("**TH8"):th8.index("### Strongly want")].strip()
     open(os.path.join(HERE, "files", "TH8-iv-iron-shoot-script.md"), "w").write("# TH8 · IV iron · 30-second shoot script (Oct 19, 2026)\n\n" + th8 + "\n")
@@ -894,7 +960,9 @@ def build():
                               ("r3", f"Optimal-static-ads-round-3_{TAG}.zip", [(os.path.join(STUDIO, "static/COPY-R3.md"), "COPY.md")]),
                               ("r4", f"Optimal-IV-iron-ads_{TAG}.zip", [(os.path.join(STUDIO, "static/COPY-IRON.md"), "COPY.md")]),
                               ("r9", f"Optimal-cycle-hormone-statics_{TAG}.zip", [(os.path.join(STUDIO, "static/COPY-CYCLE.md"), "COPY.md"),
-                                                                                    (os.path.join(STUDIO, "static/GOOGLE-ADS-CYCLE.md"), "GOOGLE-ADS.md")])):
+                                                                                    (os.path.join(STUDIO, "static/GOOGLE-ADS-CYCLE.md"), "GOOGLE-ADS.md")]),
+                              ("mens", f"Optimal-mens-health-ads_{TAG}.zip", [(os.path.join(STUDIO, "static/LAUNCH-MENS.md"), "LAUNCH.md"),
+                                                                              (os.path.join(STUDIO, "static/GOOGLE-ADS-MENS.md"), "GOOGLE-ADS.md")])):
         zp = os.path.join(STAGE, fname)
         names = sorted(arc for _, arc in zips[key] + extra)
         stale = not os.path.exists(zp) or any(os.path.getmtime(src) > os.path.getmtime(zp) for src, _ in zips[key] + extra)
@@ -907,7 +975,8 @@ def build():
                     z.write(src, arc)
     zl = [("Static round 1", f"Optimal-static-ads-round-1_{TAG}.zip"), ("Static round 2", f"Optimal-static-ads-round-2_{TAG}.zip"),
           ("Static round 3", f"Optimal-static-ads-round-3_{TAG}.zip"), ("IV iron round 1", f"Optimal-IV-iron-ads_{TAG}.zip"),
-          ("IV iron round 2", f"Optimal-IV-iron-ads-round-2_{TAG}.zip"), ("Cycle & Hormone statics", f"Optimal-cycle-hormone-statics_{TAG}.zip")]
+          ("IV iron round 2", f"Optimal-IV-iron-ads-round-2_{TAG}.zip"), ("Cycle & Hormone statics", f"Optimal-cycle-hormone-statics_{TAG}.zip"),
+          ("Men's Health", f"Optimal-mens-health-ads_{TAG}.zip")]
     zips_html = " ".join(f'<a href="{REL + f}" download>{esc(lbl)} · {mb(os.path.join(STAGE, f))}</a>' for lbl, f in zl)
     shutil.copy2(os.path.join(STUDIO, "brand/ds/assets/logos/OptimalLogo-Green.png"), os.path.join(HERE, "files", "logo.png"))
     Image.open(os.path.join(STUDIO, "brand/ds/assets/logos/optimal-symbol-green.png")).convert("RGBA").resize((36, 36), Image.LANCZOS).save(
@@ -1004,13 +1073,15 @@ def build():
         "MENO_CAROUSEL": carousels["menopause"], "LONG_CAROUSEL": carousels["longevity"],
         "IRON_VIDEOS": "".join(iron_videos), "IRON_STATICS": "".join(iron_statics), "IG_POSTS": "".join(ig_html),
         "IG_ADS": "".join(ig_ads_html), "IRON_GOOGLE": "".join(iron_google),
+        "MENS_SETUP": mens_setup, "MENS_VIDEOS": "".join(mens_videos), "MENS_STATICS": "".join(mens_statics),
+        "MENS_GOOGLE": "".join(mens_google), "N_MENS": str(n["mens"]),
         "CHECKLIST": CHECKLIST, "PLAN": plan_html(thumbs, titles), "REWRITES": rewrites_html(thumbs),
     }.items():
         page = page.replace("{{" + k + "}}", v)
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", page)
     assert not left, f"unfilled placeholders: {left}"
     open(os.path.join(HERE, "index.html"), "w").write(page)
-    print(f"built: menopause {n['menopause']}, longevity {n['longevity']}, cycle {n['cycle']}, iron {n['iron']}, instagram {n['ig']}; "
+    print(f"built: menopause {n['menopause']}, longevity {n['longevity']}, cycle {n['cycle']}, iron {n['iron']}, men's {n['mens']}, instagram {n['ig']}; "
           f"release staging {sum(os.path.getsize(os.path.join(STAGE, f)) for f in os.listdir(STAGE)) / 1e6:.0f} MB")
 
 

@@ -207,7 +207,7 @@
 
   /* ---------------- Oct 28 (round 2, "simpler, clearer, more digestible"): Overview = channel totals, what needs
      attention, then two plain lists grouped by status. Statuses come from the tracker sheet. */
-  :root { --menopause: #7A486C; --cycle: #C4747C; --longevity: #2C4E25; --iron: #C06244; --clinic: #182E6C;
+  :root { --menopause: #7A486C; --cycle: #C4747C; --longevity: #2C4E25; --iron: #C06244; --clinic: #182E6C; --mens: #3B6B78;
           --on: #3D7A3A; --wait: #CC8F34; --bad: #B4552D; --off: #A39F98; }
   .wrap.wide { max-width: 1120px; }
   .wrap.ov { max-width: 1040px; }
@@ -301,7 +301,7 @@
   .row .sub .sn { white-space: nowrap; }
   .row .sub i.sv { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: 1px; }
   i.sv.menopause { background: var(--menopause); } i.sv.cycle { background: var(--cycle); } i.sv.longevity { background: var(--longevity); }
-  i.sv.iron { background: var(--iron); } i.sv.clinic { background: var(--clinic); }
+  i.sv.iron { background: var(--iron); } i.sv.clinic { background: var(--clinic); } i.sv.mens { background: var(--mens); }
   .row .note { display: block; font-size: 12.5px; color: var(--bad); font-weight: 600; margin-top: 3px; white-space: normal; }
   .row .st { font-size: 13.5px; color: var(--ink); display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
   .row .st em { font-style: normal; color: var(--muted); margin-left: 5px; }
@@ -585,6 +585,8 @@
     <div class="side-subs" data-for="longevity"></div>
   <a href="#iron" class="navlink"><i class="sv iron"></i><span>IV iron</span><b>{{N_IRON}}</b></a>
     <div class="side-subs" data-for="iron"></div>
+  <a href="#mens" class="navlink"><i class="sv mens"></i><span>Men's Health</span><b>{{N_MENS}}</b></a>
+    <div class="side-subs" data-for="mens"></div>
   <a href="#instagram" class="navlink"><i class="sv clinic"></i><span>Organic posts</span><b>{{N_IG}}</b></a>
     <div class="side-subs" data-for="instagram"></div>
     <div class="side-label">Reference</div>
@@ -610,6 +612,7 @@
   <a href="#cycle" class="navlink"><i class="sv cycle"></i><span>Cycle &amp; Hormone</span><b>{{N_CYCLE}}</b></a>
   <a href="#longevity" class="navlink"><i class="sv longevity"></i><span>Longevity</span><b>{{N_LONG}}</b></a>
   <a href="#iron" class="navlink"><i class="sv iron"></i><span>IV iron</span><b>{{N_IRON}}</b></a>
+  <a href="#mens" class="navlink"><i class="sv mens"></i><span>Men's Health</span><b>{{N_MENS}}</b></a>
   <a href="#instagram" class="navlink"><i class="sv clinic"></i><span>Organic posts</span><b>{{N_IG}}</b></a>
     <a href="#howto" class="navlink">How to launch</a>
   </div></nav>
@@ -698,6 +701,18 @@
     <div class="gads">{{IRON_GOOGLE}}</div>
   </section>
 
+  <section class="svc" id="mens">
+    <div class="shead"><h2>Men's Health</h2><p class="sstats" data-svc="mens"></p>
+      <p><b>On hold: the men's page is not live yet,</b> so stage everything paused. One ad set for the testosterone check: the clinic video and five image ads, all sending people to the men's page with the button <b>Book now</b>. Every field in one place: <a href="files/LAUNCH-MENS.md" target="_blank" rel="noopener">LAUNCH-MENS.md</a>.</p></div>
+    <div class="setup">{{MENS_SETUP}}</div>
+    <div class="group"><h3>Video ad</h3><span>The clinic walk-in, in 9:16, 1:1 and 1.91:1. The preview is compressed; downloads are full quality.</span></div>
+    {{MENS_VIDEOS}}
+    <div class="group"><h3>Image ads</h3><span>Five for the first ad set, numbered in launch order; MH25 (the price) waits for a retargeting ad set. Each comes in 1:1, 9:16 and 1.91:1, uploaded together as one ad. MH21 and MH22 have their own website URL, on the card.</span></div>
+    <div class="grid">{{MENS_STATICS}}</div>
+    <div class="group"><h3>Google search</h3><span>One campaign, four ad groups. MHG1–MHG3 go on at launch; MHG4 starts paused. Build sheet with settings, sitelinks, negatives and policy notes: <a href="files/GOOGLE-ADS-MENS.md" target="_blank" rel="noopener">GOOGLE-ADS-MENS.md</a>.</span></div>
+    <div class="gads">{{MENS_GOOGLE}}</div>
+  </section>
+
   <section class="svc" id="instagram">
     <div class="shead"><h2>Organic posts</h2><p class="sstats" data-svc="instagram"></p>
       <p>For Instagram (@beoptimal.ca) and the Facebook Page. Each card shows where it's posted, from the tracker. On Facebook, swap “link in bio” for book.beoptimal.ca, which is clickable there. Nothing that would need Meta's AI label goes up, and the label is never turned on.</p></div>
@@ -713,7 +728,7 @@
     <details class="box"><summary>Upload an ad in Meta Ads Manager</summary><div class="inner">
       <ol class="steps">
         <li><b>Download</b> the ad's three files: <b>1:1</b> (Feed), <b>9:16</b> (Stories + Reels) and <b>1.91:1</b> (right column, in-stream, search).</li>
-        <li>Go to the <b>right ad set</b>: Menopause, Longevity, Cycle &amp; Hormone Care Set 1 or Set 2, or the IV iron campaign. Start with the ads marked <b>Test now</b> or <b>Run now</b>.</li>
+        <li>Go to the <b>right ad set</b>: Menopause, Longevity, Cycle &amp; Hormone Care Set 1 or Set 2, the IV iron campaign, or Men's Health (on hold until its page is live). Start with the ads marked <b>Test now</b> or <b>Run now</b>.</li>
         <li><b>Create ad</b> and name it with the ID on its card (e.g. <code>MV3-T</code>, <code>M3</code>). Identity: the Optimal Facebook Page and @beoptimal.ca.</li>
         <li><b>Media:</b> upload the 1:1 file, then customize placements: Stories and Reels get the 9:16 file; right column, search and in-stream get the 1.91:1 file.</li>
         <li><b>Text:</b> paste the primary text, headline and description with the Copy buttons. Use the service's website URL, URL parameters and CTA from the box at the top of its section.</li>
@@ -751,8 +766,8 @@
   const SHEET = "{{TRACKER_BASE}}", SHEET_EDIT = "{{TRACKER_EDIT}}";
   const CATALOG = JSON.parse(document.getElementById("catalog").textContent);
   const SNAP = JSON.parse(document.getElementById("snapshot").textContent);
-  const SVC = { menopause: "Menopause", cycle: "Cycle & Hormone", longevity: "Longevity", iron: "IV iron", clinic: "Clinic" };
-  const SVC_ORDER = ["menopause", "cycle", "longevity", "iron", "clinic"];
+  const SVC = { menopause: "Menopause", cycle: "Cycle & Hormone", longevity: "Longevity", iron: "IV iron", mens: "Men's Health", clinic: "Clinic" };
+  const SVC_ORDER = ["menopause", "cycle", "longevity", "iron", "mens", "clinic"];
   const LATEST = CATALOG.reduce((m, e) => e.added > m ? e.added : m, "");
   const $ = s => document.querySelector(s);
   const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -966,7 +981,7 @@
       return dd - t === 0 ? "today" : t - dd === 864e5 ? "yesterday" : fmtDay(d); };
     const when = c ? `Checked ${rel(c.d)} at ${c.d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}` : "Not checked yet";
     $("#side-checked").innerHTML = `<i class="d ${c && now - c.d < 2 * 864e5 ? "on" : "wait"}"></i>${when}${live ? "" : '<small class="st-note">Saved copy · turn on link sharing for live</small>'}`;
-    const SEC = { menopause: "menopause", cycle: "cycle", longevity: "longevity", iron: "iron" };
+    const SEC = { menopause: "menopause", cycle: "cycle", longevity: "longevity", iron: "iron", mens: "mens" };
     document.querySelectorAll(".sstats").forEach(el => {
       if (el.dataset.svc === "instagram") {
         const p = rows.filter(r => postGroup(r) && r.kind === "organic");
