@@ -1,13 +1,24 @@
 # Men's Health: the first ad set (launch sheet)
 
-Dec 8, 2026. **Nothing is uploaded. Stage it paused: it cannot run until the men's page is live.**
+Dec 22, 2026. **The men's page is live. Stage everything paused; switch it on when Peter gives the budget and the go.**
+
+New pictures since Dec 8: MH31 to MH35 take the place of MH21 to MH25. The sentences, headlines, texts and website URLs did not change. MH26 and MHV1 are as they were.
+
+| Was | Now |
+|---|---|
+| MH21 | MH31 |
+| MH22 | MH32 |
+| MH23 | MH33 |
+| MH24 | MH34 |
+| MH25 | MH35 |
 
 ## Before it is switched on
 
-1. **The men's page has to be live.** Checked Dec 8: `https://www.beoptimal.ca/services/mens-health` is not among the live site's routes
-   (the site answers every address, so it looks live and is not). The go-live package of Dec 3 has to be pushed first.
+1. **The men's page is live**: `https://www.beoptimal.ca/services/mens-health/start`, checked Dec 22. Its price ($295 + HST, $625 booked one by one) matches the ads.
 2. **MHV1 waits for Peter's word** that its footage is cleared for paid use. The statics do not depend on it.
-3. **"Within a week" has to be true**: a first visit open within seven days of any booking, for as long as MH24 runs.
+3. **"Within a week" has to be true**: a first visit open within seven days of any booking, for as long as MH34 or any text
+   with "within a week" runs. Check the booking page first. MH34 has it in the picture; the two-sentence text of MH32 and MH34 and the
+   longer text of all the others have it too.
 4. **The booking conversion** for men's health has to fire, as it does for the other services.
 
 ## Campaign and ad set
@@ -27,11 +38,11 @@ Dec 8, 2026. **Nothing is uploaded. Stage it paused: it cannot run until the men
 
 In the order I expect them to perform on cost per booked first visit. This is judgement, not data.
 
-### 1. MH24 · Book today, get your testosterone tested in Barrie within a week.
+### 1. MH34 · Book today, get your testosterone tested in Barrie within a week.
 
 The clearest offer: what, where and how fast.
 
-- **Files:** `MH24_1x1.png`, `MH24_9x16.png`, `MH24_1-91x1.png`
+- **Files:** `MH34_1x1.png`, `MH34_9x16.png`, `MH34_1-91x1.png`
 - **Headline:** Tested within a week, in Barrie
 - **Description:** Not sure? Start with a free info call.
 - **Button:** Book now
@@ -53,11 +64,11 @@ Then: 30 minutes with a nurse practitioner to go through total and free testoste
 
 $295 + HST for all of it.
 
-### 2. MH22 · Find out in Barrie whether it's age or testosterone.
+### 2. MH32 · Find out in Barrie whether it's age or testosterone.
 
 The widest net.
 
-- **Files:** `MH22_1x1.png`, `MH22_9x16.png`, `MH22_1-91x1.png`
+- **Files:** `MH32_1x1.png`, `MH32_9x16.png`, `MH32_1-91x1.png`
 - **Headline:** Age, or testosterone?
 - **Description:** Not sure? Start with a free info call.
 - **Button:** Book now
@@ -77,11 +88,11 @@ A blood test is how to find out. In Barrie, Optimal measures total and free test
 
 No referral. First visit within a week. $295 + HST.
 
-### 3. MH21 · New in Barrie: testosterone replacement therapy.
+### 3. MH31 · New in Barrie: testosterone replacement therapy.
 
 Names the therapy, for the men readiest to book.
 
-- **Files:** `MH21_1x1.png`, `MH21_9x16.png`, `MH21_1-91x1.png`
+- **Files:** `MH31_1x1.png`, `MH31_9x16.png`, `MH31_1-91x1.png`
 - **Headline:** TRT, now in Barrie
 - **Description:** Not sure? Start with a free info call.
 - **Button:** Book now
@@ -115,11 +126,11 @@ The real clinic in motion; Reels placements; builds the retargeting audience.
 
 This is Optimal, on Huronia Road in Barrie. Men's testosterone is checked here, in person: bloodwork, a body composition scan and a 30-minute consultation with a nurse practitioner to go through the numbers. $295 + HST, no referral needed. Start with a free info call and ask anything first.
 
-### 5. MH23 · Our Barrie clinic might tell you it's testosterone.
+### 5. MH33 · Our Barrie clinic might tell you it's testosterone.
 
-Close to MH22, so Meta will likely favour one of the two.
+Close to MH32, so Meta will likely favour one of the two.
 
-- **Files:** `MH23_1x1.png`, `MH23_9x16.png`, `MH23_1-91x1.png`
+- **Files:** `MH33_1x1.png`, `MH33_9x16.png`, `MH33_1-91x1.png`
 - **Headline:** It might be testosterone
 - **Description:** Not sure? Start with a free info call.
 - **Button:** Book now
@@ -165,9 +176,47 @@ $295 + HST. No referral. First visit within a week.
 
 ## Held back
 
-- **MH25** (the full check is $295 + HST): for a retargeting ad set once this one has run, shown to people who watched
+- **MH35** (the full check is $295 + HST): for a retargeting ad set once this one has run, shown to people who watched
   MHV1 or visited the page.
-- **MH27** is cut. MH5, MH14 and MH20 from the first set stay available as swaps.
+- **MH27** is cut. MH21 to MH25 are replaced, so use the new files.
+
+## Swaps, for when one of the six is turned off
+
+### MH36 · TRT in Barrie starts with a blood test.
+
+- **Files:** `MH36_1x1.png`, `MH36_9x16.png`, `MH36_1-91x1.png`
+- **Headline:** TRT starts with a blood test
+- **Description:** Not sure? Start with a free info call.
+- **Button:** Book now
+- **Destination:** `https://www.beoptimal.ca/services/mens-health/start?h=trt`
+
+**Primary text**
+
+First the bloodwork and a body scan, then 30 minutes with a nurse practitioner to go through the results. No referral needed.
+
+### MH37 · Your testosterone results, explained in person in Barrie.
+
+- **Files:** `MH37_1x1.png`, `MH37_9x16.png`, `MH37_1-91x1.png`
+- **Headline:** Your results, explained in person
+- **Description:** Not sure? Start with a free info call.
+- **Button:** Book now
+- **Destination:** `https://www.beoptimal.ca/services/mens-health/start`
+
+**Primary text**
+
+You sit down with a nurse practitioner for 30 minutes and go through what each number means. If TRT is right for you, that is where it starts.
+
+### MH38 · No family doctor? Get your testosterone tested in Barrie.
+
+- **Files:** `MH38_1x1.png`, `MH38_9x16.png`, `MH38_1-91x1.png`
+- **Headline:** No family doctor needed
+- **Description:** Not sure? Start with a free info call.
+- **Button:** Book now
+- **Destination:** `https://www.beoptimal.ca/services/mens-health/start`
+
+**Primary text**
+
+You don't need a referral to have it checked at Optimal, on Huronia Road. Bloodwork, a body scan and 30 minutes with a nurse practitioner, in person.
 
 ## Weekly
 

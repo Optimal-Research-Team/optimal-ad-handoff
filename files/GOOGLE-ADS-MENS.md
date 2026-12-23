@@ -1,4 +1,4 @@
-# Google Ads: Men's Health, testosterone (Search), Dec 8, 2026 · not built, hold until the men's page is live
+# Google Ads: Men's Health, testosterone (Search), Dec 8, 2026 (the men's page is live since Dec 22) · build it paused until Peter gives the budget and the go
 
 A build sheet for whoever pushes this live, in the same shape as the IV iron sheet (`GOOGLE-ADS-IRON.md`). **Nothing is built in the account and nothing is live.** It goes with the Meta set (`LAUNCH-MENS.md`).
 
@@ -26,7 +26,7 @@ The campaign has four ad groups, ranked by how close the searcher is to booking.
 
 ## Before launch
 
-1. **The men's page has to be live.** Checked Dec 8: `https://www.beoptimal.ca/services/mens-health` is not among the live site's routes. The site answers every address, so it looks live and is not. Google reviews the landing page along with the ad, so build the ads only once it is up.
+1. **The men's page is live.** Checked Dec 22: `https://www.beoptimal.ca/services/mens-health` and `/services/mens-health/start` both answer with the men's page, at $295 + HST.
 2. **Final URLs:** `https://www.beoptimal.ca/services/mens-health/start`, with `?h=trt` for MHG1 and `?h=energy` for MHG4. The page already has both titles built.
 3. **The page has to say what the ad says.** MHG1 says testosterone replacement therapy is offered in Barrie; the page opened with `?h=trt` has to say the same.
 4. **Conversion tracking:** fire a Google Ads conversion on a booked first visit, and a second one on a booked info call. Start on Maximize clicks, then switch to Maximize conversions after about 30 bookings.
@@ -223,7 +223,7 @@ The campaign has four ad groups, ranked by how close the searcher is to booking.
 | How It Works | Two visits, in person in Barrie | Results on your dashboard |
 | Find the Clinic | 630 Huronia Rd, Unit 5, Barrie | In person, no referral needed |
 
-Each sitelink needs its own address on the live men's page (the booking button, the info-call button, the "How it works" section, the clinic section). Fill these in once the page is up.
+Each sitelink needs its own address on the live men's page (the booking button, the info-call button, the "How it works" section, the clinic section). The page is up, so these can be filled in now.
 
 **Callouts:** No Referral Needed · No Family Doctor Needed · First Visit Within a Week · NP-Led, In Person · Bloodwork and Body Scan · Free Info Call · Local in Barrie
 

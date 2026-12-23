@@ -90,11 +90,12 @@ CYCLE_PLAN = {**{k: "Set 1 · general" for k in ("CV1", "CV2", "CV3", "CA1", "CA
               "CG1": "Google · general", "CG2": "Google · general", "CG3": "Google · PMOS", "CG4": "Google · PMDD",
               "CG5": "Google · endometriosis"}
 # Men's Health (Dec 8, 2026, Peter: "push everything to ... ad handoff page"): the testosterone check. One ad set (the clinic
-# video + five statics), MH25 held for retargeting, Google search MHG1-MHG4. /services/mens-health is not live yet, so every
-# card's plan line starts with "Hold", which files it under "On hold" in the Overview. When the page goes live, empty MENS_HOLD.
+# video + five statics), one held for retargeting, Google search MHG1-MHG4. Dec 22: the page is live and MH31-MH35 replaced
+# MH21-MH25, with MH36-MH38 as swaps. While MENS_HOLD says something, every card's plan line reads "Hold: ...", which files it
+# under "On hold" in the Overview. Empty it when Peter gives the budget and the go.
 MENS_ROLE = {}   # code -> where it sits ("Ad set 1 · #2"), filled from meta-ad-studio/static/LAUNCH-MENS.json in build()
 MENS_GOOGLE = {"MHG1": "Google · on at launch", "MHG2": "Google · on at launch", "MHG3": "Google · on at launch", "MHG4": "Google · starts paused"}
-MENS_HOLD = True
+MENS_HOLD = "budget and go from Peter"
 SOCIALS = [  # organic-only reels: kept OFF the ads site (Peter, Oct 15), so the list stays empty; the format is kept for later
 ] and [
     ("RB1", "rubeana-bio", "RubeanaBio_Reel_9x16", "RubeanaBio_cover_9x16", "Meet Rubeana, our Clinical Director."),
@@ -438,8 +439,9 @@ def dl(href, label, size, primary=False):
 
 
 # ------------------------------------------------------------------ Oct 20 2026 rebuild: by service, dated, IR3 gone
-UPDATED = "Dec 8, 2026"
-LATEST = "2026-12-08"
+UPDATED = "Dec 22, 2026"
+LATEST = "2026-12-22"
+DD22 = "2026-12-22"
 DD8 = "2026-12-08"
 DN2 = "2026-11-02"
 DN15 = "2026-11-15"
@@ -455,7 +457,8 @@ ADDED = {**{k: D12 for k in ("M1 M2 M3 M4 M5 M6 L1 L2 L3 L4 L5 L6 MB1 MB2 MB3 MB
          **{k: D20 for k in ("IRT1", "IRT2", "IRT3", "IRT4", "MV2", "MV3")},
          **{k: D22 for k in ("CV1", "CV2", "CV3", "CC", "CG1", "CG2", "CG3", "CG4")},
          **{k: D28 for k in CYCLE_R4},
-         "MVSL": D29}
+         "MVSL": D29,
+         **{k: DD22 for k in ("MH31", "MH32", "MH33", "MH34", "MH35", "MH36", "MH37", "MH38")}}
 ADDED = {RENAME.get(k, k): v for k, v in ADDED.items() if k not in CUT}
 CHANGED = {"IR1": (D20, "new image and headline"), "IR2": (D20, "new image: the website hero"),
            "IRV1": (D20, "rebuilt from the website hero, animated"),
@@ -496,12 +499,18 @@ CHANGED.update({k: (DD8, "italics removed") for k in NO_ITALICS})
 REMOVED = {"IR3": D20}
 SHORT = {"9x16": "9:16", "1x1": "1:1", "1-91x1": "1.91:1", "16x9": "16:9"}
 NEWS = [  # (date, what happened, ids that link to cards, ids removed)
+    (DD22, "Men\u2019s Health has new pictures. MH31 to MH35 take the place of MH21 to MH25, in the same order. Only the picture changed: the sentence, headline, "
+           "text and website URL are the same, so if the old ones are already staged, swap the files and the ad name. MH26 and the clinic video (MHV1) stay. "
+           "MH36, MH37 and MH38 are new swaps for when one of the first six is turned off. The men\u2019s page is live, so nothing waits on it any more; "
+           "keep everything paused until Peter gives the budget and the go. MH34, and every text that says \u201cwithin a week\u201d, "
+           "can only run while the booking page shows an opening within seven days.",
+     ["MH34", "MH32", "MH31", "MHV1", "MH33", "MH26", "MH35", "MH36", "MH37", "MH38"], ["MH21", "MH22", "MH23", "MH24", "MH25"]),
     (DD8, "New service: Men\u2019s Health, the testosterone check. Everything is on hold until the men\u2019s page is live, so stage it paused. "
           "Meta: one ad set with the clinic walk-in video (MHV1) and five image ads, in this order: MH24, MH22, MH21, MH23, MH26. "
           "MH25 (the price) waits for a retargeting ad set. The image ads share one photo shoot and one layout, and each has its own headline and text. "
           "MH21 and MH22 have their own website URL, on their cards. Google: one search campaign in four ad groups (MHG1\u2013MHG4); MHG4 starts paused. "
           "The launch sheet and the Google build sheet are linked at the top of the section.",
-     ["MHV1", "MH24", "MH22", "MH21", "MH23", "MH26", "MH25", "MHG1", "MHG2", "MHG3", "MHG4"], []),
+     ["MHV1", "MH26", "MHG1", "MHG2", "MHG3", "MHG4"], []),
     (DD8, "No more italics: every image ad and carousel card that had an italic phrase was made again with the phrase upright. "
           "Same words, same pictures, same colours. It covers 41 ads across Menopause, Longevity, Cycle & Hormone Care and IV iron; "
           "each one\u2019s card is marked Updated today and the zips are rebuilt. Nothing was changed in Ads Manager, so the running ads "
@@ -608,7 +617,7 @@ def plan_label(ad):
     if ad in WAITING:
         return "Hold: page not live"
     if ad in MENS_ROLE or ad in MENS_GOOGLE:
-        return "Hold: page not live" if MENS_HOLD else MENS_ROLE.get(ad) or MENS_GOOGLE[ad]
+        return f"Hold: {MENS_HOLD}" if MENS_HOLD else MENS_ROLE.get(ad) or MENS_GOOGLE[ad]
     if ad in IRON:
         return IRON[ad][1].split(" · cleared")[0]
     if ad in CYCLE_PLAN:
@@ -635,7 +644,7 @@ CHECKLIST = '''
   <label class="check"><input type="checkbox" data-k="g-l"><span><b>Longevity:</b> rebuild LV1-T with the real LV1 video (it has been running MV1's) and add LV2-T. Put the two videos in their own ad set with a small daily minimum for 7 days, so they get a fair read next to L1, L2 and LB1.</span></label>
   <label class="check"><input type="checkbox" data-k="g-cv"><span><b>Cycle &amp; Hormone Care:</b> the landing page is live. Meta, two ad sets for women 18–45, budget split evenly: <b>Set 1 · general</b> CV1-A, CV2-A, CV3-A and the CC carousel; <b>Set 2 · by condition</b> CP1, CP2 (PMOS), CD1, CD2 (PMDD), CE1, CE2 (endometriosis). <small>Oct 29 (Peter): push the condition statics too.</small> Google: build from <a href="files/GOOGLE-ADS-CYCLE.md" target="_blank" rel="noopener">GOOGLE-ADS-CYCLE.md</a> (five ad groups).</span></label>
   <label class="check"><input type="checkbox" data-k="g-ir"><span><b>IV iron (booking now):</b> the page is ready, so go ahead. Meta: IRV1, IRT1, IRT2 and IR1 with the <b>Book now</b> button, and Google from <a href="files/GOOGLE-ADS-IRON.md" target="_blank" rel="noopener">GOOGLE-ADS-IRON.md</a> (four ad groups, booking conversion first). Download the videos fresh: IRV1, IRT1, IRT3, IRV2 and IRV3 were re-rendered Nov 2 to say booking now, and the copy changed too.</span></label>
-  <label class="check"><input type="checkbox" data-k="g-mh"><span><b>Men's Health (on hold):</b> the men's page is not live yet, so stage everything paused and switch nothing on. Meta: one new ad set with MHV1, MH24, MH22, MH21, MH23 and MH26; MH25 waits for a retargeting ad set. MH21 and MH22 have their own website URL. Google: build from <a href="files/GOOGLE-ADS-MENS.md" target="_blank" rel="noopener">GOOGLE-ADS-MENS.md</a> (four ad groups; MHG4 starts paused). Every field is in <a href="files/LAUNCH-MENS.md" target="_blank" rel="noopener">LAUNCH-MENS.md</a>. <small>Dec 8 (Peter).</small></span></label>
+  <label class="check"><input type="checkbox" data-k="g-mh"><span><b>Men's Health (paused until Peter's go):</b> the men's page is live. Stage everything paused and switch nothing on until Peter gives the budget and the go. Meta: one new ad set with MH34, MH32, MH31, MHV1, MH33 and MH26; MH35 waits for a retargeting ad set; MH36, MH37 and MH38 are swaps. MH31, MH32 and MH36 have their own website URL. MH34, and every text that says \u201cwithin a week\u201d, only runs while the booking page shows an opening within seven days. Google: build from <a href="files/GOOGLE-ADS-MENS.md" target="_blank" rel="noopener">GOOGLE-ADS-MENS.md</a> (four ad groups; MHG4 starts paused). Every field is in <a href="files/LAUNCH-MENS.md" target="_blank" rel="noopener">LAUNCH-MENS.md</a>. <small>Dec 22.</small></span></label>
   <label class="check"><input type="checkbox" data-k="g-ai"><span><b>Leave Meta's AI label off</b> for every ad and post (Peter, Oct 28).</span></label>
   <label class="check"><input type="checkbox" data-k="g-rot"><span><b>Every week:</b> turn off an ad that has spent about 1.5\u00d7 the cost per booking with no booking, and add the next one or two from the queue.</span></label>
   <label class="check"><input type="checkbox" data-k="g-track"><span><b>Mark it in the tracker</b> when an ad goes into Ads Manager, goes live or is paused: one row per ad name in the tracker sheet (top of the Overview). The daily check fills in what it can see.</span></label>
@@ -874,9 +883,10 @@ def build():
     mh = json.load(open(os.path.join(STUDIO, "static", "LAUNCH-MENS.json")))
     MENS_ROLE.update({ad: f"Ad set 1 · #{i}" for i, ad in enumerate(mh["set1"], 1)})
     MENS_ROLE.update({ad: "Held for retargeting" for ad in mh["held"]})
+    MENS_ROLE.update({ad: "Swap · next up" for ad in mh["next"]})
     mdir, mvid = os.path.join(sdir, "mens", "mens"), os.path.join(STUDIO, "out", "mens-walk-in")
     mens_videos, mens_statics = [], []
-    for ad in mh["set1"] + mh["held"]:
+    for ad in mh["set1"] + mh["held"] + mh["next"]:
         c = mh["ads"][ad]
         if ad == "MHV1":
             files, more, d = video_files(mvid, lambda r: f"MHV1_{r}", lambda r: f"MHV1_{r}.mp4", "mens", lambda r: f"static-ads/mens/MHV1_thumbnail_{r}.jpg")
@@ -896,7 +906,7 @@ def build():
     </article>''')
         else:
             mens_statics.append(static_tile(ad, c["line"], c["short"], c["headline"], c["description"], simgs(mdir, ad), "mens",
-                                            extra=copy_field("Primary text (long)", c["long"], 9) + copy_field("Website URL", c["dest"]),
+                                            extra=(copy_field("Primary text (long)", c["long"], 9) if c["long"] else "") + copy_field("Website URL", c["dest"]),
                                             svc="mens", fmt=f"Image ad · {MENS_ROLE[ad]}"))
     mens_assets = google_assets("GOOGLE-ADS-MENS.md")
     mens_google = [gcard(*g, mens_assets, "mens") for g in google_groups("GOOGLE-ADS-MENS.md")]
@@ -1108,7 +1118,7 @@ def publish():
         run("gh", "release", "upload", TAG, "-R", REPO, "--clobber", *todo)
     run("git", "add", "-A")
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=HERE).returncode:
-        run("git", "commit", "-q", "-m", f"Hand-off site: ads updated {UPDATED}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+        run("git", "commit", "-q", "-m", f"Hand-off site: ads updated {UPDATED}\n\nCo-Authored-By: Claude <noreply@anthropic.com>")
     run("git", "push", "-q", "origin", "main")
 
 

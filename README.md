@@ -24,7 +24,7 @@ python3 build.py --publish    # upload the full-quality files to the release, th
 
 To start a new round, change `TAG` and `ROUND` at the top of `build.py`, then add the new ads to `VIDEOS` (statics come from the copy docs).
 
-**Men's Health (Dec 8, 2026)** is built from `../meta-ad-studio/static/LAUNCH-MENS.json` (written by `gen/review_mens3.py` there, beside `LAUNCH-MENS.md`) and `GOOGLE-ADS-MENS.md`. Its cards read "Hold: page not live" while `MENS_HOLD = True` in `build.py`; set it to `False` once `/services/mens-health` is live.
+**Men's Health (Dec 8, 2026)** is built from `../meta-ad-studio/static/LAUNCH-MENS.json` (written by `gen/review_mens3.py` there, beside `LAUNCH-MENS.md`) and `GOOGLE-ADS-MENS.md`. Its cards read "Hold: ..." while `MENS_HOLD` in `build.py` holds a reason; empty it when Peter gives the budget and the go. Dec 22: MH31–MH35 replaced MH21–MH25 (same words, new pictures) and MH36–MH38 were added as swaps.
 
 A full rebuild copies every service's renders again, so check `git status` before publishing: it shows every file that differs from what is live.
 
